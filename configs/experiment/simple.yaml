@@ -1,0 +1,4 @@
+track: simple
+task_mode: simple_intra_xjtu
+feature_set: base8
+target_battery_budget: 1

@@ -1,0 +1,13 @@
+# @package _global_
+
+defaults:
+  - override /experiment: simple
+  - override /train: finetune
+  - override /transfer: head_only
+  - override /uq: none
+  - _self_
+
+project:
+  case_name: simple_head_only
+  table_name: simple_main
+  run_role: baseline

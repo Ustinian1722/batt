@@ -1,0 +1,80 @@
+HUST 正确数据说明
+==================
+
+更新时间: 2026-04-02
+
+一、官方来源
+1. 数据集官方页:
+   https://data.mendeley.com/datasets/nsc7hnsg4s/2
+2. 对应论文:
+   Severson 等之后这套仓库当前使用的 HUST 数据对应论文为
+   "Real-time personalized health status prediction of lithium-ion batteries using deep transfer learning"
+   https://pubs.rsc.org/en/content/articlehtml/2022/ee/d2ee01676a
+
+二、官方事实
+1. 公开发布版本包含 77 个 LFP/graphite 电芯，不是 80 个。
+2. 原始实验一共 80 个电芯、80 种放电协议，其中 3 个电芯因突发故障在衰退失效前被剔除，所以公开版保留 77 个。
+3. 标称容量为 1.1 Ah，标称电压为 3.3 V。
+4. 测试环境是恒定 30 摄氏度。
+5. 充电协议相同: 5C 充到 80% SOC，随后 1C 充到 3.6 V，再进行 CV 直到 C/20 截止。
+6. 电芯差异主要来自多阶段放电协议，最后一段固定为 1C 放到 2 V。
+7. 官方 cycle life / EOL 口径是最大容量首次降到标称容量 1.1 Ah 的 80%，也就是 0.88 Ah。
+
+三、本地发布包的真实结构
+当前外部数据根目录:
+/mnt/d/ahistdisk/dataset/HUST
+
+发布包结构:
+- hust_data.zip
+- our_data/
+- our_data/*.pkl
+
+当前 zip 包和解压目录都只包含 77 个 pkl 文件，这与官方公开版一致，不代表下载不完整。
+
+四、单个 pkl 的真实内容
+每个 pkl 对应一个电芯，例如 1-1.pkl。
+
+顶层结构:
+{
+  "<cell_id>": {
+    "rul": {cycle_index: remaining_cycles},
+    "dq": {cycle_index: discharge_capacity_mAh},
+    "data": {cycle_index: pandas.DataFrame}
+  }
+}
+
+其中:
+1. rul 是按 cycle 编号记录的剩余寿命，单位是 cycle 数。
+2. dq 是按 cycle 编号记录的放电容量，单位是 mAh。
+3. data 是逐 cycle 的原始时序表。
+
+单个 cycle DataFrame 列:
+- Status
+- Cycle number
+- Current (mA)
+- Voltage (V)
+- Capacity (mAh)
+- Time (s)
+
+注意:
+1. 原始逐点表中没有单独的温度传感器列。
+2. 但这不代表温度未知，官方实验条件明确说明该数据集在恒定 30 摄氏度下采集。
+
+五、这次修正后的仓库口径
+1. HUST 时序读取时，temperature_c 应按数据集恒温条件写为 30.0，而不是 0.0。
+2. manifest 中保留两种容量归一化口径:
+   - soh: 以前 10 个有效放电 cycle 的平均容量为参考值，适合当前仓库内部连续退化建模。
+   - soh_nominal: 以官方标称容量 1.1 Ah 为参考值，更接近官方口径。
+3. manifest 中新增:
+   - rul_cycles
+   - nominal_eol_capacity_ah
+   - eol_reached_nominal
+   - official_test_temperature_c
+   - official_charge_protocol
+   - official_cycle_life_eol_fraction
+4. build metadata 中显式写入官方发布页和论文链接，避免后续继续口头传播错误假设。
+
+六、仍需注意的边界
+1. 本仓库当前默认 sample manifest 仍然是工程化切分，不等于论文原始 55/22 评测协议。
+2. 如果要严格复现实验论文，需要单独按论文划分预训练/测试电芯，而不是直接使用当前脚本的随机 cell split。
+3. 当前仓库已有的一些旧 HUST 产物可能是在旧口径下生成的，需要重新跑样本构建和特征提取后再使用。

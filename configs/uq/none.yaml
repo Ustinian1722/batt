@@ -1,0 +1,5 @@
+name: none
+enabled: false
+alpha: 0.1
+save_path: conformal_calibrator.pkl
+

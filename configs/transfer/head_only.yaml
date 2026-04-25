@@ -1,0 +1,22 @@
+enabled: true
+mode: head_only
+regime: finetune
+lambda_mmd: 0.0
+freeze_trend_epochs: 0
+freeze_backbone: all
+freeze_backbone_epochs: 0
+partial_freeze_ratio: 0.5
+supervised_target: true
+source_batch_size: null
+target_batch_size: null
+
+meta_episode:
+  support_ratio: 0.5
+  min_support: 1
+  inner_lr: 1.0e-2
+  support_loss_weight: 0.1
+  adapt_revin_affine: true
+
+mmd:
+  kernel_multipliers: [0.5, 1.0, 2.0, 4.0]
+  bandwidth: null

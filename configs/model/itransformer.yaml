@@ -1,0 +1,39 @@
+name: itransformer
+backbone: itransformer
+feature_variant: ${experiment.feature_set}
+use_revin: true
+
+d_model: 128
+trend_blocks: 3
+dropout: 0.1
+
+trend:
+  pool: mean
+  n_heads: 4
+  ff_dim: 256
+
+revin:
+  affine: true
+  eps: 1.0e-5
+
+adapter:
+  embedding_dim: 16
+  hidden_dim: 128
+  dropout: 0.1
+  insertion_point: post_backbone
+
+decoder:
+  hidden_dim: 128
+  min_soh: 0.0
+  max_soh: 1.0
+
+surrogate:
+  enabled: false
+  hidden_dim: 128
+
+loss:
+  huber_delta: 0.05
+  horizon_weights: [1.0, 1.0, 1.2, 1.4]
+  lambda_smooth: 0.1
+  lambda_range: 0.05
+  supervised_target_weight: 1.0

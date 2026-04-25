@@ -1,0 +1,13 @@
+# @package _global_
+
+defaults:
+  - override /experiment: external
+  - override /train: finetune
+  - override /transfer: mmd
+  - override /uq: copula_cpts
+  - _self_
+
+project:
+  case_name: external_mmd_uq
+  table_name: external_main
+  run_role: method

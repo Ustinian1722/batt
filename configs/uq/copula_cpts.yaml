@@ -1,0 +1,7 @@
+name: copula_cpts
+enabled: true
+alpha: 0.1
+save_path: copula_cpts.pkl
+num_simulations: 5000
+random_state: 42
+

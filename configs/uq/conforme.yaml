@@ -1,0 +1,5 @@
+name: conforme
+enabled: true
+alpha: 0.1
+save_path: conforme.pkl
+

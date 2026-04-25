@@ -1,0 +1,45 @@
+name: xjtu
+task_mode: ${experiment.task_mode}
+feature_set: ${experiment.feature_set}
+target_battery_budget: ${experiment.target_battery_budget}
+
+lookback: 15
+horizons: [5, 10, 15, 20]
+feature_dims:
+  base8: 8
+  xjtu_plus: 11
+  hust_ic: 12
+  hust_runtime: 12
+  hust_full: 16
+input_dim: ${data.feature_dims.${data.feature_set}}
+soh_feature_index: null
+
+train_path: null
+val_path: null
+test_path: null
+
+source_train_path: null
+source_val_path: null
+target_adapt_path: null
+target_support_path: null
+target_calib_path: null
+target_query_path: null
+
+protocol_key: battery_name
+
+normalization:
+  type: zscore
+  eps: 1.0e-8
+
+split:
+  adapt_ratio: 0.5
+  calib_ratio: 0.5
+  mode: prefix
+  seed: 42
+
+dataloader:
+  batch_size: 64
+  num_workers: 4
+  pin_memory: true
+  persistent_workers: true
+  drop_last: false

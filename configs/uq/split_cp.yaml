@@ -1,0 +1,5 @@
+name: split_cp
+enabled: true
+alpha: 0.1
+save_path: split_conformal.pkl
+

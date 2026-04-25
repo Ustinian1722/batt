@@ -1,0 +1,4 @@
+track: external
+task_mode: external_validation
+feature_set: hust_full
+target_battery_budget: 4

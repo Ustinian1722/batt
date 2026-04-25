@@ -1,0 +1,16 @@
+# @package _global_
+
+defaults:
+  - override /experiment: advanced
+  - override /train: finetune
+  - override /transfer: mmd
+  - override /uq: none
+  - _self_
+
+experiment:
+  feature_set: base8
+
+project:
+  case_name: advanced_mmd_base8
+  table_name: advanced_ablation
+  run_role: ablation

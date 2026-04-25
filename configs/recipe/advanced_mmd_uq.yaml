@@ -1,0 +1,13 @@
+# @package _global_
+
+defaults:
+  - override /experiment: advanced
+  - override /train: finetune
+  - override /transfer: mmd
+  - override /uq: copula_cpts
+  - _self_
+
+project:
+  case_name: advanced_mmd_uq
+  table_name: advanced_uq
+  run_role: method

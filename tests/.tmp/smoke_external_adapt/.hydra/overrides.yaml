@@ -1,0 +1,15 @@
+- recipe=external_mmd_uq
+- data=xjtu
+- train.max_epochs=1
+- train.trainer.precision=32-true
+- +train.trainer.limit_train_batches=1
+- +train.trainer.limit_val_batches=1
+- +train.trainer.limit_test_batches=1
+- train.trainer.num_sanity_val_steps=0
+- data.input_dim=16
+- data.protocol_key=protocol_id
+- data.source_train_path=D:\Ahistdisk\AExpermient\DecompMamba-SOH\tests\.tmp\xjtu_to_hust_budget4\span_bridge_source_train.npz
+- data.source_val_path=D:\Ahistdisk\AExpermient\DecompMamba-SOH\tests\.tmp\xjtu_to_hust_budget4\span_bridge_source_val.npz
+- data.target_support_path=D:\Ahistdisk\AExpermient\DecompMamba-SOH\tests\.tmp\xjtu_to_hust_budget4\span_bridge_target_support.npz
+- data.target_query_path=D:\Ahistdisk\AExpermient\DecompMamba-SOH\tests\.tmp\xjtu_to_hust_budget4\span_bridge_target_query.npz
+- project.output_dir=D:\Ahistdisk\AExpermient\DecompMamba-SOH\tests\.tmp\smoke_external_adapt

@@ -1,0 +1,25 @@
+defaults:
+  - data: xjtu
+  - experiment: simple
+  - model: decomp_mamba
+  - train: base
+  - transfer: none
+  - uq: none
+  - _self_
+  - optional recipe: null
+
+project:
+  name: decompmamba-soh
+  results_root: results
+  output_dir: ${project.results_root}/${experiment.track}/${now:%Y-%m-%d}/${now:%H-%M-%S}
+  case_name: null
+  table_name: null
+  pair_name: null
+  run_role: null
+  tags: [battery, soh, forecasting, transfer, conformal]
+
+hydra:
+  run:
+    dir: ${project.output_dir}
+  job:
+    chdir: true

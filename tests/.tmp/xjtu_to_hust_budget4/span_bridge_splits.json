@@ -1,0 +1,81 @@
+{
+  "task_mode": "external_validation",
+  "feature_set": "hust_full",
+  "feature_columns": [
+    "Q_discharge",
+    "Q_charge",
+    "CE",
+    "T_CC",
+    "T_CV",
+    "T_seg",
+    "IC_peak_pos",
+    "IC_peak_amp",
+    "IC_peak_count",
+    "IC_peak_sharpness",
+    "charge_plateau_dwell",
+    "mid_voltage_dvdt",
+    "temp_max",
+    "temp_rise",
+    "power_or_energy_end",
+    "dVdt_discharge_early"
+  ],
+  "source_dataset": "xjtu",
+  "target_dataset": "hust",
+  "source_batches": [
+    "Batch-1",
+    "Batch-2"
+  ],
+  "target_batches": [],
+  "source_batteries": {
+    "train": [
+      "3C_battery-5",
+      "3C_battery-11",
+      "3C_battery-4",
+      "3C_battery-9",
+      "3C_battery-3",
+      "3C_battery-2",
+      "2C_battery-8",
+      "2C_battery-7",
+      "3C_battery-10",
+      "2C_battery-4",
+      "2C_battery-1",
+      "3C_battery-6",
+      "3C_battery-13",
+      "2C_battery-6",
+      "3C_battery-12",
+      "3C_battery-15",
+      "3C_battery-8",
+      "2C_battery-3"
+    ],
+    "val": [
+      "2C_battery-5",
+      "3C_battery-7",
+      "2C_battery-2",
+      "3C_battery-14",
+      "3C_battery-1"
+    ]
+  },
+  "target_batteries": {
+    "target_support": [
+      "7-3",
+      "3-7",
+      "4-3",
+      "3-4"
+    ],
+    "target_query": [
+      "7-3",
+      "3-7",
+      "4-3",
+      "3-4"
+    ]
+  },
+  "lookback": 15,
+  "horizons": [
+    5,
+    10,
+    15,
+    20
+  ],
+  "target_battery_budget": 4,
+  "target_prefix_ratio": 0.5
+}

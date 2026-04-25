@@ -1,0 +1,20 @@
+{
+  "script_name": "adapt",
+  "output_dir": "D:\\Ahistdisk\\AExpermient\\DecompMamba-SOH\\tests\\.tmp\\smoke_external_adapt",
+  "project_name": "decompmamba-soh",
+  "case_name": "external_mmd_uq",
+  "table_name": "external_main",
+  "pair_name": null,
+  "run_role": "method",
+  "track": "external",
+  "task_mode": "external_validation",
+  "feature_set": "hust_full",
+  "target_battery_budget": 4,
+  "dataset_name": "xjtu",
+  "transfer_enabled": true,
+  "transfer_mode": "mmd",
+  "uq_enabled": true,
+  "uq_name": "copula_cpts",
+  "seed": 42,
+  "train_stage": "adaptation"
+}

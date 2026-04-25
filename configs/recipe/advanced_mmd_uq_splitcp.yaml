@@ -1,0 +1,13 @@
+# @package _global_
+
+defaults:
+  - override /experiment: advanced
+  - override /train: finetune
+  - override /transfer: mmd
+  - override /uq: split_cp
+  - _self_
+
+project:
+  case_name: advanced_mmd_uq_splitcp
+  table_name: advanced_uq
+  run_role: ablation

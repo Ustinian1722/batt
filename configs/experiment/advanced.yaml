@@ -1,0 +1,4 @@
+track: advanced
+task_mode: advanced_intra_xjtu
+feature_set: xjtu_plus
+target_battery_budget: 4

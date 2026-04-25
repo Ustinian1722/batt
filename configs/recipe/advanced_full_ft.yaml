@@ -1,0 +1,13 @@
+# @package _global_
+
+defaults:
+  - override /experiment: advanced
+  - override /train: finetune
+  - override /transfer: full_ft
+  - override /uq: none
+  - _self_
+
+project:
+  case_name: advanced_full_ft
+  table_name: advanced_main
+  run_role: baseline

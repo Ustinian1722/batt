@@ -1,0 +1,15 @@
+enabled: true
+mode: shifts_style
+lambda_mmd: 0.2
+freeze_trend_epochs: 5
+supervised_target: true
+source_batch_size: null
+target_batch_size: null
+
+mmd:
+  kernel_multipliers: [0.5, 1.0, 2.0, 4.0]
+  bandwidth: null
+
+notes:
+  narrative: "ShifTS-inspired invariant trend alignment"
+

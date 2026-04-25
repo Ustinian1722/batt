@@ -1,0 +1,13 @@
+# @package _global_
+
+defaults:
+  - override /experiment: advanced
+  - override /train: finetune
+  - override /transfer: mmd
+  - override /uq: none
+  - _self_
+
+project:
+  case_name: advanced_mmd
+  table_name: advanced_main
+  run_role: method
